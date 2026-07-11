@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  lending-db:
+    image: postgres:15
+    container_name: lending-db
+    environment:
+      POSTGRES_DB: lending
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - lending-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lending"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  lending-db-data:

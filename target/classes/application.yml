@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: lending-app
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/lending
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8072
+
+lending:
+  sweep:
+    # Daily sweep job (overdue detection, fee accrual, due-date reminders).
+    # Default: 01:00 server time. Tighten this for local demoing, e.g.
+    # "0 */5 * * * *" to run every 5 minutes.
+    cron: "0 0 1 * * *"
+
+logging:
+  level:
+    com.tezza.lending: DEBUG
